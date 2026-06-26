@@ -1,0 +1,81 @@
+/* ============================================================
+   SLK-labs v2 — tokens.css  (ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ)
+   Две «редакции» одной системы:
+     • Nocturne — кинематографичная тёмная база (основная, дефолт)
+     • Light    — светлая «приборная» (костяная база + сигнальный зелёный)
+   Акцент Nocturne управляется через --accent / --accent-glow / --accent-rgb
+   (ставятся из ThemeProvider; дефолт — Амбер).
+   ============================================================ */
+
+:root {
+  /* — Nocturne: поверхности — */
+  --noc-bg: #0b0d10; /* основной фон, холодный почти-чёрный */
+  --noc-bg-2: #08090c; /* секции «глубже» (работы) */
+  --noc-bg-3: #06070a; /* самые тёмные провалы / фото-панель */
+  --noc-panel: #12161b; /* радиальные подложки панелей */
+
+  /* — Nocturne: текст — */
+  --noc-text: #ece6d8; /* основной кремовый */
+  --noc-text-2: #c9c3b6; /* приглушённый заголовочный */
+  --noc-muted: #a6a296; /* параграфы */
+  --noc-muted-2: #8a877c; /* лейблы/нав */
+  --noc-muted-3: #7c7a70; /* самый тихий мета */
+  --noc-line: rgba(236, 230, 216, 0.12); /* hairline на тёмном */
+  --noc-line-2: rgba(236, 230, 216, 0.22); /* контурные кнопки */
+
+  /* — Акцент (Амбер по умолчанию) — */
+  --accent: #e9a23b;
+  --accent-glow: #fbc56a;
+  --accent-rgb: 233, 162, 59;
+
+  /* — Light: костяная система (вторая редакция) — */
+  --bone: #f2f0e9;
+  --bone-sunken: #e9e6dd;
+  --ink: #14171a;
+  --ink-2: #5a5f66;
+  --hairline: #dad6cc;
+  --signal: #00e08a; /* свечение/заливка против ink */
+  --signal-ink: #0b7a4b; /* читаемый зелёный на светлом ~4.7:1 */
+
+  /* — Типографика (роли; реальные семейства даёт next/font) —
+     Подобраны под кириллицу (контент русский):
+       display → Onest, serif-italic → Playfair Display,
+       mono → Geist Mono, sans → Geist. */
+  --font-display: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  /* — Лейаут — */
+  --container-max: 90rem; /* 1440 */
+  --container-text: 38rem;
+  --gutter: clamp(1.5rem, 4.5vw, 5rem);
+
+  /* — Радиусы / линии — */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --hairline-w: 1px;
+
+  /* — Моушн — */
+  --dur-micro: 0.15s;
+  --dur-short: 0.3s;
+  --dur-base: 0.45s;
+  --dur-mid: 0.7s;
+  --dur-slow: 0.9s;
+  --dur-scene: 1.1s;
+  --stagger: 0.06s;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1); /* сигнатурный «оседание» */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* — Reveal (по умолчанию — Nocturne) — */
+  --reveal-y: 26px;
+  --reveal-dur: 0.9s;
+}
+
+/* Light-редакция переопределяет «оседание» помягче (как в прототипе) */
+[data-edition="light"] {
+  --reveal-y: 22px;
+  --reveal-dur: 0.7s;
+}
