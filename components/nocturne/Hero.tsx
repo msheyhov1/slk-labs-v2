@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { brand, nocturne } from "@/lib/content";
 import { useEdition } from "@/lib/theme";
+import { asset } from "@/lib/asset";
 import { ConstellationCanvas } from "@/components/hero/ConstellationCanvas";
 
 const mono = (extra: React.CSSProperties = {}): React.CSSProperties => ({
@@ -97,7 +98,7 @@ export function Hero() {
           style={{
             position: "absolute",
             inset: 0,
-            backgroundImage: "url('/assets/hero.jpg')",
+            backgroundImage: `url('${asset("/assets/hero.jpg")}')`,
             backgroundSize: "cover",
             backgroundPosition: "60% center",
           }}

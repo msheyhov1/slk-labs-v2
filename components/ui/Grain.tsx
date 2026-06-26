@@ -1,6 +1,7 @@
 "use client";
 
 import { useEdition } from "@/lib/theme";
+import { asset } from "@/lib/asset";
 
 /* Зерно поверх сцены — тонкий кинематографичный слой (Nocturne). */
 export function Grain() {
@@ -15,7 +16,7 @@ export function Grain() {
         inset: 0,
         zIndex: 55,
         pointerEvents: "none",
-        backgroundImage: "url('/assets/grain.png')",
+        backgroundImage: `url('${asset("/assets/grain.png")}')`,
         backgroundSize: "180px 180px",
         opacity: 0.05,
         mixBlendMode: "overlay",

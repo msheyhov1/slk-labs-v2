@@ -1,4 +1,5 @@
 import { nocturne } from "@/lib/content";
+import { asset } from "@/lib/asset";
 import { Reveal } from "@/components/ui/Reveal";
 
 const mono = (extra: React.CSSProperties = {}): React.CSSProperties => ({
@@ -54,7 +55,7 @@ export function Work() {
         >
           {w.cases.map((c, i) => (
             <Reveal key={c.idx} as="a" delay={(i % 3) * 0.06} className="case-card">
-              <div className="case-img" style={{ backgroundImage: `url('${c.bg}')` }} />
+              <div className="case-img" style={{ backgroundImage: `url('${asset(c.bg)}')` }} />
               <div
                 style={{
                   position: "absolute",

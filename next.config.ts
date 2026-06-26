@@ -10,6 +10,8 @@ const nextConfig: NextConfig = isPages
       images: { unoptimized: true },
       basePath: "/slk-labs-v2",
       assetPrefix: "/slk-labs-v2",
+      // прокидываем basePath в клиент для lib/asset.ts (inline-style url(...) не переписывается Next)
+      env: { NEXT_PUBLIC_BASE_PATH: "/slk-labs-v2" },
     }
   : {};
 
